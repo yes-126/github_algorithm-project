@@ -1,209 +1,116 @@
-# algorithm-env
+# DNA 염기 서열에서 패턴 찾기 — Naive · KMP · BMH 비교
 
-2026-2 **고급알고리즘**(SIT2001-01)의 **실습 환경 template**입니다.
-컴파일러와 Python이 들어 있는 컨테이너, `src`/`tests` 뼈대, 그리고 그것이
-실제로 도는지 보여 주는 정렬 예제 하나가 들어 있습니다.
+2026-2 **고급알고리즘**(SIT2001-01) 개인프로젝트 · 2026193101 유은서
 
-- 강의 자료: [lec-algorithm.github.io/lecture](https://lec-algorithm.github.io/lecture/)
-- 강의 예제 코드: [lec-algorithm/algorithm-code](https://github.com/lec-algorithm/algorithm-code)
-- 시각화 자료: [lec-algorithm/algorithm-viz](https://github.com/lec-algorithm/algorithm-viz)
+길이 n인 텍스트(DNA 염기 서열)에서 길이 m인 패턴이 나오는 **모든 위치**를
+찾는 세 방식을 C로 구현하고, 같은 입력·같은 조건에서 비교 횟수, 시간,
+메모리, 입력에 따른 변화를 잰다.
 
-## 언제 쓰나
+- 보고서: [report/REPORT.pdf](report/REPORT.pdf) (원본 [report/REPORT.md](report/REPORT.md))
+- 측정값 원본: [results/](results/) · 그래프: [report/figs/](report/figs/)
+- 실습 환경: [lec-algorithm/algorithm-env](https://github.com/lec-algorithm/algorithm-env) template
 
-이 저장소는 **새 저장소의 출발점**입니다. 상단의 **Use this template**을 눌러
-자기 계정에 사본을 만들고 거기서 작업하세요.
+| 방식 | 파일 | 최악 시간 | 전처리 표 |
+| --- | --- | --- | --- |
+| Naive (Brute Force) | [`src/naive.c`](src/naive.c) | O(nm) | 없음 |
+| KMP (1977) | [`src/kmp.c`](src/kmp.c) | O(n + m) | m × 8 B |
+| BMH (1980) | [`src/bmh.c`](src/bmh.c) | O(nm) | 256 × 8 B |
 
-- **과제**를 낼 때
-- **개인프로젝트**를 시작할 때 (수업계획서상 GitHub 저장소 제출이 필수입니다)
-- 알고리즘 코드를 돌려 볼 환경이 필요할 때
+## 돌려 보기
 
-수업에서 다루는 예제 코드는 여기가 아니라 `algorithm-code`에 있습니다.
-그쪽은 매주 새 주제가 추가되므로, 복사하지 말고 저장소에서 바로 Codespace를
-만들거나 클론해서 `git pull`로 받으세요.
-
-## 준비물
-
-**GitHub 계정 하나면 됩니다.** 로컬에서 돌리려면 Git과 Docker가 필요합니다.
-컴파일러와 Python은 컨테이너 이미지 안에 들어 있어 따로 설치하지 않습니다.
-
-## 시작하기 (권장): Codespaces
-
-1. 이 저장소 상단의 **Use this template** → **Create a new repository**
-2. 저장소 이름을 정합니다 (예: `algorithms-hw1`, `my-algorithm-project`)
-3. 만들어진 **내 저장소**에서 **Code** → **Codespaces** 탭
-4. **Create codespace on main**
-
-잠시 기다리면 브라우저에 VS Code가 뜹니다. **그 터미널이 곧 컨테이너 안**이므로
-바로 아래 [돌려보기](#돌려보기)로 넘어가면 됩니다.
-
-## 로컬에서 하기
-
-위와 같이 **내 저장소를 먼저 만든 뒤** 그것을 클론합니다.
+Codespaces(또는 `docker compose exec lab bash`) 터미널에서 저장소 맨 위
+폴더에 있다고 가정한다. 컴파일러와 Python은 컨테이너에 들어 있고, 외부
+라이브러리는 쓰지 않는다.
 
 ```sh
-git clone https://github.com/<본인 계정>/<내 저장소>.git
-cd <내 저장소>
-docker compose up -d
-docker compose exec lab bash
+make test      # 1. 세 방식이 모든 위치를 정확히 찾는지 (47 checks)
+make data      # 2. 실제 DNA(대장균 NC_000913.3)를 받아 data/ecoli.txt로 저장
+make run       # 3. 요약 표 (n = 2^20, m = 16, 텍스트 다섯 가지)
+make bench     # 4. 전체 실험 → results/*.csv  (약 15–20분)
+make charts    # 5. 그래프 → report/figs/*.svg, 요약 표 → results/summary.md
 ```
 
-처음 한 번은 이미지를 받느라 몇 분 걸립니다. 이후에는 몇 초면 뜹니다.
-**이후 모든 `docker compose` 명령은 이 폴더에서 칩니다.**
+- `data/ecoli.txt`는 저장소에 이미 들어 있다. `make data`는 그것을 NCBI에서
+  다시 받을 때 쓴다. 인터넷이 안 되면 NCBI 페이지에서 FASTA를 받아
+  `python3 tools/fetch_ecoli.py --from sequence.fasta`로 변환한다.
+- 빨리 동작만 확인하려면 `make quick` (n = 2^16, 2^18만, 수십 초).
+- 시간은 기계마다 다르다. 비교 횟수와 이동 거리는 시드가 고정되어 있어
+  어디서 돌려도 `results/counts.csv`와 같은 값이 나온다.
 
-VS Code를 쓴다면 Dev Containers 확장의 **Reopen in Container**를 골라도
-됩니다. Codespaces와 같은 설정을 씁니다.
-
-## 돌려보기
-
-컨테이너 안에서 `make` 한 단어면 됩니다.
-
-- 실행
-
-```sh
-make run
-```
-
-- 결과
+### `make test` 결과
 
 ```console
-sorted: 1 2 3 4 5 6 7 8 9 10
-sorted: 1 2 3 4 5 6 7 8 9 10
+ok    (36 checks)  손으로 만든 예제 12개 x 3방식
+ok    ( 2 checks)  중간 제출의 표 (KMP pi, BMH shift)
+ok    ( 6 checks)  최악 입력의 비교 횟수 = 이론값
+ok    ( 3 checks)  무작위 2,000개 x 3방식, memcmp 정답과 비교
+
+47 checks, 0 failures
 ```
 
-C와 Python 두 구현이 같은 결과를 냅니다.
-
-## 테스트
-
-- 실행
+### 직접 골라 돌리기
 
 ```sh
-make test
+./src/main.out --counts --texts dna,eng --sizes 20 --ms 8,64      # 비교 횟수 CSV
+./src/main_nocount.out --times --texts worstA --sizes 18,20       # 시간 CSV
+./src/main.out --sigma            # 알파벳 크기 σ = 2..27 (비교 횟수)
+./src/main_nocount.out --sigma    # 알파벳 크기 σ = 2..27 (시간)
 ```
 
-- 결과
+| 옵션 | 뜻 | 기본값 |
+| --- | --- | --- |
+| `--texts` | `dna`, `ecoli`, `eng`, `worstA`, `worstB` 중 고르기 | 다섯 모두 |
+| `--sizes` | n = 2^k의 k 목록 | `16,18,20,22` |
+| `--ms` | 패턴 길이 m 목록 | `4,8,16,32,64,128,256` |
+| `--ecoli` | 실제 DNA 파일 (FASTA도 됨) | `data/ecoli.txt` |
 
-```console
-ok    섞인 배열
-ok    이미 정렬된 배열
-ok    역순 배열
-ok    중복이 있는 배열
-ok    원소 하나
-ok    빈 배열
+## 실험 설계 (중간 제출과 같음)
 
-6 checks, 0 failures
-...
-Ran 7 tests in 0.001s
-
-OK
-```
-
-테스트가 하나라도 실패하면 `make`가 0이 아닌 코드로 끝납니다. 과제를 내기
-전에 이 명령이 통과하는지 확인하세요.
-
-| 명령 | 하는 일 |
+| 항목 | 값 |
 | --- | --- |
-| `make run` | 예제 실행 (C · Python) |
-| `make test` | 유닛 테스트 (C · Python) |
-| `make run-c` · `make run-py` | 한쪽만 실행 |
-| `make test-c` · `make test-py` | 한쪽만 테스트 |
-| `make debug` | 디버그 심볼을 넣어 빌드 |
-| `make clean` | 빌드 산출물 정리 |
-
-## VS Code에서 실행·디버그
-
-Codespaces나 Dev Containers로 열었다면 편집기에서 바로 됩니다.
-
-| 하고 싶은 것 | 방법 |
-| --- | --- |
-| 파일 하나 실행 | 편집기 오른쪽 위 **▶ 버튼** (Code Runner) |
-| 전체 실행 | `Cmd/Ctrl + Shift + B` (기본 빌드 작업이 `make run`) |
-| 테스트 | 명령 팔레트 → **Tasks: Run Test Task** |
-| C 디버그 | `F5` → **C 디버그 (현재 파일)** |
-| Python 디버그 | `F5` → **Python 디버그 (현재 파일)** |
-
-`F5`를 누르면 빌드가 먼저 돌아 심볼이 있는 바이너리를 만들고 디버거가
-붙습니다. 중단점을 걸고 변수를 들여다볼 수 있습니다.
-
-### 파일 하나만 실행·디버그하기
-
-**C 디버그 (현재 파일)**은 열려 있는 `.c` 파일을 그대로 디버깅합니다. 폴더가
-늘어나도 구성을 새로 만들 필요가 없습니다.
-
-같은 폴더의 `.c`를 함께 링크하므로, 구현이 옆 파일에 있어도 됩니다. 대신
-**한 폴더에 `main`은 하나만** 두세요.
-
-터미널에서 직접 부를 수도 있습니다.
-
-```sh
-make src/main.debug.out && ./src/main.debug.out
-```
-
-### ▶ 버튼에 대해
-
-편집기 오른쪽 위의 ▶ 버튼은 **Code Runner** 확장이 제공합니다. C든 Python이든
-열려 있는 파일을 그대로 실행합니다.
-
-두 확장이 각각 ▶ 버튼을 내놓으면 헷갈리므로, C/C++ 확장 쪽은 꺼 두었습니다
-(`C_Cpp.debugShortcut`). 그쪽 버튼은 **파일 하나만** 컴파일해서 이런 오류를
-냅니다.
-
-```console
-undefined reference to `bubbleSort'
-collect2: error: ld returned 1 exit status
-```
-
-Code Runner도 기본 설정 그대로면 같은 문제가 나고, Python은 이미지에 없는
-`python`을 찾습니다. 그래서 `.vscode/settings.json`에서 두 가지를 고쳐
-두었습니다.
-
-- C는 `Makefile`의 `%.out` 규칙을 거쳐 **같은 폴더의 `.c`를 함께** 빌드합니다
-- Python은 `python3`로 실행합니다
-- 출력 패널이 아니라 **터미널**에서 돌립니다. 그래야 `scanf`나 `input()`이 멈추지 않습니다
+| 텍스트 5종 | 합성 DNA(σ=4) · 실제 DNA(대장균 K-12 MG1655) · 합성 영문(a–z와 공백, σ=27) · 최악 A(T=aⁿ, P=aᵐ⁻¹b) · 최악 B(T=aⁿ, P=baᵐ⁻¹) |
+| n | 2¹⁶, 2¹⁸, 2²⁰, 2²² (긴 텍스트의 앞부분) |
+| m | 4, 8, 16, 32, 64, 128, 256 |
+| 패턴 | 조합마다 20개(텍스트에서 잘라 낸 것 10 + 무작위 10)의 평균. 최악 입력은 정해진 1개 |
+| 반복 | 워밍업 1회 + 측정 11회 → 중앙값. 1 ms보다 짧으면 여러 번 묶어 재고 나눔 |
+| 시드 | 20261018 |
+| 비교 횟수 | 카운터 빌드 `src/main.out` |
+| 시간 | 카운터를 뺀 빌드 `src/main_nocount.out` (`-DNO_COUNT`), `clock_gettime(CLOCK_MONOTONIC)` |
 
 ## 저장소 구조
 
 ```plaintext
-algorithm-env/
-├── .devcontainer/devcontainer.json  # Codespaces · Dev Containers 설정
-├── compose.yml                      # 실습 컨테이너 (서비스 이름: lab)
-├── Dockerfile                       # gcc · gdb · make · python3 · git
-├── .vscode/                         # 빌드·디버그 설정 (F5, Cmd+Shift+B)
-├── Makefile                         # run · test · debug · clean
+.
+├── Makefile                 # run · test · data · bench · quick · charts · clean
 ├── src/
-│   ├── sort.h · sort.c              # C 구현
-│   ├── main.c                       # C 실행 예제
-│   ├── sort.py                      # Python 구현
-│   └── main.py                      # Python 실행 예제
-└── tests/
-    ├── test_sort.c                  # C 유닛 테스트 (표준 C만 사용)
-    └── test_sort.py                 # Python 유닛 테스트 (unittest)
+│   ├── search.h · search.c  # 공통 인터페이스(SearchAlgorithm)와 구현 표
+│   ├── naive.c              # 방식(1) Naive
+│   ├── kmp.c                # 방식(2) KMP
+│   ├── bmh.c                # 방식(3) BMH
+│   ├── textgen.h · textgen.c# 텍스트 5종과 패턴 만들기 (시드 고정)
+│   ├── bench.h · bench.c    # 시간 측정 (중앙값, 묶어 재기)
+│   └── main.c               # 요약 표 · --counts · --times · --sigma
+├── tests/test_search.c      # 유닛 테스트 (표준 C만)
+├── tools/
+│   ├── fetch_ecoli.py       # 실제 DNA 받기·변환 (표준 모듈만)
+│   ├── plot.py              # CSV → 그래프·요약 표
+│   └── svgchart.py          # SVG 그래프 도구 (matplotlib 없이)
+├── data/ecoli.txt           # 대장균 유전체 4,641,652 bp (NCBI NC_000913.3, 공개)
+├── results/                 # counts.csv · times.csv · sigma_*.csv · summary.md · repeat/
+└── report/                  # REPORT.md · REPORT.pdf · figs/*.svg
 ```
 
-## 규약
+## 측정 환경
 
-- **실행 파일은 `*.out`으로 만듭니다.** `.gitignore`가 `*.out`만 걸러내므로,
-  컨테이너에서 컴파일한 Linux 바이너리가 커밋에 섞이지 않습니다.
-- **외부 라이브러리를 쓰지 않습니다.** C는 표준 라이브러리만, Python은 표준
-  모듈만 씁니다. C 테스트도 프레임워크 없이 `assert` 수준으로 직접 씁니다.
-- **C와 Python은 같은 알고리즘을 같은 이름의 함수로 구현합니다.** 언어 차이가
-  알고리즘 차이로 보이지 않게 합니다.
-- 파일명은 각 언어의 관례를 따릅니다. C는 camelCase(`bubbleSort`), Python은
-  snake_case(`bubble_sort`)입니다.
+결과 CSV는 아래 환경에서 만들었다. 다른 기계에서는 시간의 절대값이 달라지지만
+방식 사이의 비율과 경향을 보면 된다.
 
-## 자기 코드로 바꾸기
-
-`src`의 버블 정렬은 환경이 도는지 보여 주는 예제일 뿐입니다. 지우고 자기
-코드를 넣으세요. `tests`도 마찬가지입니다. 뼈대(`Makefile`, `src`, `tests`,
-컨테이너 설정)만 남기면 됩니다.
-
-## 변경 기록
-
-버전과 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+- Linux x86-64 가상 머신, Intel Xeon 2.3 GHz, 2코어, gcc 13.3, `-std=c17 -O2`
+- 한 번에 실험 하나만 돌렸다 (다른 측정과 겹치지 않게).
+- 다른 기계(Xeon 2.1 GHz)에서 먼저 잰 시간은 `results/repeat/`에 있다 (보고서 5.7절).
 
 ## 정리
 
 ```sh
-docker compose down
+make clean
 ```
-
-컨테이너를 지워도 코드는 그대로 남습니다.
