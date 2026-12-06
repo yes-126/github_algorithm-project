@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="70" y="26" font-size="15" font-weight="bold" fill="#24292f">글자당 검색 시간 — 최악 A: T=aⁿ, P=aᵐ⁻¹b, n = 2²²</text><line x1="70" y1="324.0" x2="490" y2="324.0" stroke="#e1e4e8"/>
+<text x="62.0" y="328.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">1</text>
+<line x1="70" y1="185.0" x2="490" y2="185.0" stroke="#e1e4e8"/>
+<text x="62.0" y="189.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">10</text>
+<line x1="70" y1="46.0" x2="490" y2="46.0" stroke="#e1e4e8"/>
+<text x="62.0" y="50.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">100</text>
+<line x1="70.0" y1="46" x2="70.0" y2="324" stroke="#e1e4e8"/>
+<text x="70.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">4</text>
+<line x1="140.0" y1="46" x2="140.0" y2="324" stroke="#e1e4e8"/>
+<text x="140.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">8</text>
+<line x1="210.0" y1="46" x2="210.0" y2="324" stroke="#e1e4e8"/>
+<text x="210.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">16</text>
+<line x1="280.0" y1="46" x2="280.0" y2="324" stroke="#e1e4e8"/>
+<text x="280.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">32</text>
+<line x1="350.0" y1="46" x2="350.0" y2="324" stroke="#e1e4e8"/>
+<text x="350.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">64</text>
+<line x1="420.0" y1="46" x2="420.0" y2="324" stroke="#e1e4e8"/>
+<text x="420.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">128</text>
+<line x1="490.0" y1="46" x2="490.0" y2="324" stroke="#e1e4e8"/>
+<text x="490.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">256</text>
+<rect x="70" y="46" width="420" height="278" fill="none" stroke="#6e7781"/>
+<text x="280.0" y="366.0" font-size="12" text-anchor="middle" fill="#24292f" font-weight="normal">패턴 길이 m</text>
+<text x="18.0" y="185.0" font-size="12" text-anchor="middle" fill="#24292f" font-weight="normal" transform="rotate(-90 18.0 185.0)">검색 시간 (ns / 글자)</text>
+<path d="M70.0,311.9 L140.0,274.5 L210.0,191.8 L280.0,148.3 L350.0,113.1 L420.0,88.8 L490.0,55.8" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none"/>
+<circle cx="70.0" cy="311.9" r="3.6" fill="#0072B2"/>
+<circle cx="140.0" cy="274.5" r="3.6" fill="#0072B2"/>
+<circle cx="210.0" cy="191.8" r="3.6" fill="#0072B2"/>
+<circle cx="280.0" cy="148.3" r="3.6" fill="#0072B2"/>
+<circle cx="350.0" cy="113.1" r="3.6" fill="#0072B2"/>
+<circle cx="420.0" cy="88.8" r="3.6" fill="#0072B2"/>
+<circle cx="490.0" cy="55.8" r="3.6" fill="#0072B2"/>
+<line x1="504" y1="54.0" x2="530" y2="54.0" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none"/>
+<circle cx="517.0" cy="54.0" r="3.6" fill="#0072B2"/>
+<text x="536.0" y="58.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">naive</text>
+<path d="M70.0,296.5 L140.0,296.4 L210.0,295.9 L280.0,296.4 L350.0,296.4 L420.0,296.5 L490.0,296.7" fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect x="66.5" y="293.0" width="7" height="7" fill="#E69F00"/>
+<rect x="136.5" y="292.9" width="7" height="7" fill="#E69F00"/>
+<rect x="206.5" y="292.4" width="7" height="7" fill="#E69F00"/>
+<rect x="276.5" y="292.9" width="7" height="7" fill="#E69F00"/>
+<rect x="346.5" y="292.9" width="7" height="7" fill="#E69F00"/>
+<rect x="416.5" y="293.0" width="7" height="7" fill="#E69F00"/>
+<rect x="486.5" y="293.2" width="7" height="7" fill="#E69F00"/>
+<line x1="504" y1="74.0" x2="530" y2="74.0" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect x="513.5" y="70.5" width="7" height="7" fill="#E69F00"/>
+<text x="536.0" y="78.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">kmp</text>
+<path d="M70.0,254.8 L140.0,254.7 L210.0,254.8 L280.0,254.6 L350.0,254.7 L420.0,254.7 L490.0,254.9" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3"/>
+<polygon points="70.0,250.3 66.0,257.8 74.0,257.8" fill="#009E73"/>
+<polygon points="140.0,250.2 136.0,257.7 144.0,257.7" fill="#009E73"/>
+<polygon points="210.0,250.3 206.0,257.8 214.0,257.8" fill="#009E73"/>
+<polygon points="280.0,250.1 276.0,257.6 284.0,257.6" fill="#009E73"/>
+<polygon points="350.0,250.2 346.0,257.7 354.0,257.7" fill="#009E73"/>
+<polygon points="420.0,250.2 416.0,257.7 424.0,257.7" fill="#009E73"/>
+<polygon points="490.0,250.4 486.0,257.9 494.0,257.9" fill="#009E73"/>
+<line x1="504" y1="94.0" x2="530" y2="94.0" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3"/>
+<polygon points="517.0,89.5 513.0,97.0 521.0,97.0" fill="#009E73"/>
+<text x="536.0" y="98.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">bmh</text></svg>

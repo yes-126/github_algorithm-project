@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="70" y="26" font-size="15" font-weight="bold" fill="#24292f">비교 1회당 시간 (n = 2²², m = 16)</text><line x1="70" y1="324.0" x2="490" y2="324.0" stroke="#e1e4e8"/>
+<text x="62.0" y="328.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">0</text>
+<line x1="70" y1="254.5" x2="490" y2="254.5" stroke="#e1e4e8"/>
+<text x="62.0" y="258.5" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">1</text>
+<line x1="70" y1="185.0" x2="490" y2="185.0" stroke="#e1e4e8"/>
+<text x="62.0" y="189.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">2</text>
+<line x1="70" y1="115.5" x2="490" y2="115.5" stroke="#e1e4e8"/>
+<text x="62.0" y="119.5" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">3</text>
+<line x1="70" y1="46.0" x2="490" y2="46.0" stroke="#e1e4e8"/>
+<text x="62.0" y="50.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">4</text>
+<rect x="81.8" y="142.0" width="18.2" height="182.0" fill="#0072B2"/>
+<text x="90.8" y="138.0" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">2.6</text>
+<rect x="101.9" y="136.4" width="18.2" height="187.6" fill="#E69F00"/>
+<text x="111.0" y="132.4" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">2.7</text>
+<rect x="122.1" y="36.0" width="18.2" height="288.0" fill="#009E73"/>
+<text x="131.2" y="32.0" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">4.1</text>
+<text x="112.0" y="342.0" font-size="11" text-anchor="middle" fill="#24292f" font-weight="normal">dna</text>
+<rect x="165.8" y="138.1" width="18.2" height="185.9" fill="#0072B2"/>
+<text x="174.8" y="134.1" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">2.7</text>
+<rect x="185.9" y="131.7" width="18.2" height="192.3" fill="#E69F00"/>
+<text x="195.0" y="127.7" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">2.8</text>
+<rect x="206.1" y="41.3" width="18.2" height="282.7" fill="#009E73"/>
+<text x="215.2" y="37.3" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">4.1</text>
+<text x="196.0" y="342.0" font-size="11" text-anchor="middle" fill="#24292f" font-weight="normal">ecoli</text>
+<rect x="249.8" y="264.8" width="18.2" height="59.2" fill="#0072B2"/>
+<text x="258.8" y="260.8" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.85</text>
+<rect x="269.9" y="266.9" width="18.2" height="57.1" fill="#E69F00"/>
+<text x="279.0" y="262.9" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.82</text>
+<rect x="290.1" y="90.1" width="18.2" height="233.9" fill="#009E73"/>
+<text x="299.2" y="86.1" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">3.4</text>
+<text x="280.0" y="342.0" font-size="11" text-anchor="middle" fill="#24292f" font-weight="normal">eng</text>
+<rect x="333.8" y="285.2" width="18.2" height="38.8" fill="#0072B2"/>
+<text x="342.8" y="281.2" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.56</text>
+<rect x="353.9" y="268.6" width="18.2" height="55.4" fill="#E69F00"/>
+<text x="363.0" y="264.6" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.8</text>
+<rect x="374.1" y="105.2" width="18.2" height="218.8" fill="#009E73"/>
+<text x="383.2" y="101.2" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">3.1</text>
+<text x="364.0" y="342.0" font-size="11" text-anchor="middle" fill="#24292f" font-weight="normal">worstA</text>
+<rect x="417.8" y="295.9" width="18.2" height="28.1" fill="#0072B2"/>
+<text x="426.8" y="291.9" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.4</text>
+<rect x="437.9" y="296.0" width="18.2" height="28.0" fill="#E69F00"/>
+<text x="447.0" y="292.0" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.4</text>
+<rect x="458.1" y="293.2" width="18.2" height="30.8" fill="#009E73"/>
+<text x="467.2" y="289.2" font-size="9" text-anchor="middle" fill="#24292f" font-weight="normal">0.44</text>
+<text x="448.0" y="342.0" font-size="11" text-anchor="middle" fill="#24292f" font-weight="normal">worstB</text>
+<rect x="70" y="46" width="420" height="278" fill="none" stroke="#6e7781"/>
+<text x="18.0" y="185.0" font-size="12" text-anchor="middle" fill="#24292f" font-weight="normal" transform="rotate(-90 18.0 185.0)">ns / 비교</text>
+<rect x="504" y="48.0" width="14" height="12" fill="#0072B2"/>
+<text x="524.0" y="58.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">naive</text>
+<rect x="504" y="68.0" width="14" height="12" fill="#E69F00"/>
+<text x="524.0" y="78.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">kmp</text>
+<rect x="504" y="88.0" width="14" height="12" fill="#009E73"/>
+<text x="524.0" y="98.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">bmh</text></svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="70" y="26" font-size="15" font-weight="bold" fill="#24292f">알파벳 크기 σ에 따른 글자당 비교 횟수 (n = 2²², m = 16)</text><line x1="70" y1="324.0" x2="490" y2="324.0" stroke="#e1e4e8"/>
+<text x="62.0" y="328.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">0</text>
+<line x1="70" y1="254.5" x2="490" y2="254.5" stroke="#e1e4e8"/>
+<text x="62.0" y="258.5" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">0.5</text>
+<line x1="70" y1="185.0" x2="490" y2="185.0" stroke="#e1e4e8"/>
+<text x="62.0" y="189.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">1</text>
+<line x1="70" y1="115.5" x2="490" y2="115.5" stroke="#e1e4e8"/>
+<text x="62.0" y="119.5" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">1.5</text>
+<line x1="70" y1="46.0" x2="490" y2="46.0" stroke="#e1e4e8"/>
+<text x="62.0" y="50.0" font-size="11" text-anchor="end" fill="#6e7781" font-weight="normal">2</text>
+<line x1="70.0" y1="46" x2="70.0" y2="324" stroke="#e1e4e8"/>
+<text x="70.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">2</text>
+<line x1="135.4" y1="46" x2="135.4" y2="324" stroke="#e1e4e8"/>
+<text x="135.4" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">3</text>
+<line x1="181.9" y1="46" x2="181.9" y2="324" stroke="#e1e4e8"/>
+<text x="181.9" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">4</text>
+<line x1="247.3" y1="46" x2="247.3" y2="324" stroke="#e1e4e8"/>
+<text x="247.3" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">6</text>
+<line x1="293.7" y1="46" x2="293.7" y2="324" stroke="#e1e4e8"/>
+<text x="293.7" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">8</text>
+<line x1="359.1" y1="46" x2="359.1" y2="324" stroke="#e1e4e8"/>
+<text x="359.1" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">12</text>
+<line x1="405.6" y1="46" x2="405.6" y2="324" stroke="#e1e4e8"/>
+<text x="405.6" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">16</text>
+<line x1="441.6" y1="46" x2="441.6" y2="324" stroke="#e1e4e8"/>
+<text x="441.6" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">20</text>
+<line x1="490.0" y1="46" x2="490.0" y2="324" stroke="#e1e4e8"/>
+<text x="490.0" y="342.0" font-size="11" text-anchor="middle" fill="#6e7781" font-weight="normal">27</text>
+<rect x="70" y="46" width="420" height="278" fill="none" stroke="#6e7781"/>
+<text x="280.0" y="366.0" font-size="12" text-anchor="middle" fill="#24292f" font-weight="normal">알파벳 크기 σ</text>
+<text x="18.0" y="185.0" font-size="12" text-anchor="middle" fill="#24292f" font-weight="normal" transform="rotate(-90 18.0 185.0)">비교 횟수 / n</text>
+<path d="M70.0,45.9 L135.4,115.5 L181.9,138.7 L247.3,157.2 L293.7,165.2 L359.1,172.4 L405.6,175.7 L441.6,177.7 L490.0,179.6" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none"/>
+<circle cx="70.0" cy="45.9" r="3.6" fill="#0072B2"/>
+<circle cx="135.4" cy="115.5" r="3.6" fill="#0072B2"/>
+<circle cx="181.9" cy="138.7" r="3.6" fill="#0072B2"/>
+<circle cx="247.3" cy="157.2" r="3.6" fill="#0072B2"/>
+<circle cx="293.7" cy="165.2" r="3.6" fill="#0072B2"/>
+<circle cx="359.1" cy="172.4" r="3.6" fill="#0072B2"/>
+<circle cx="405.6" cy="175.7" r="3.6" fill="#0072B2"/>
+<circle cx="441.6" cy="177.7" r="3.6" fill="#0072B2"/>
+<circle cx="490.0" cy="179.6" r="3.6" fill="#0072B2"/>
+<line x1="504" y1="54.0" x2="530" y2="54.0" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none"/>
+<circle cx="517.0" cy="54.0" r="3.6" fill="#0072B2"/>
+<text x="536.0" y="58.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">naive</text>
+<path d="M70.0,128.9 L135.4,140.9 L181.9,151.2 L247.3,161.9 L293.7,167.7 L359.1,173.4 L405.6,176.3 L441.6,178.0 L490.0,179.9" fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect x="66.5" y="125.4" width="7" height="7" fill="#E69F00"/>
+<rect x="131.9" y="137.4" width="7" height="7" fill="#E69F00"/>
+<rect x="178.4" y="147.7" width="7" height="7" fill="#E69F00"/>
+<rect x="243.8" y="158.4" width="7" height="7" fill="#E69F00"/>
+<rect x="290.2" y="164.2" width="7" height="7" fill="#E69F00"/>
+<rect x="355.6" y="169.9" width="7" height="7" fill="#E69F00"/>
+<rect x="402.1" y="172.8" width="7" height="7" fill="#E69F00"/>
+<rect x="438.1" y="174.5" width="7" height="7" fill="#E69F00"/>
+<rect x="486.5" y="176.4" width="7" height="7" fill="#E69F00"/>
+<line x1="504" y1="74.0" x2="530" y2="74.0" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect x="513.5" y="70.5" width="7" height="7" fill="#E69F00"/>
+<text x="536.0" y="78.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">kmp</text>
+<path d="M70.0,148.2 L135.4,246.2 L181.9,272.7 L247.3,293.6 L293.7,299.7 L359.1,307.7 L405.6,309.4 L441.6,311.0 L490.0,312.2" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3"/>
+<polygon points="70.0,143.7 66.0,151.2 74.0,151.2" fill="#009E73"/>
+<polygon points="135.4,241.7 131.4,249.2 139.4,249.2" fill="#009E73"/>
+<polygon points="181.9,268.2 177.9,275.7 185.9,275.7" fill="#009E73"/>
+<polygon points="247.3,289.1 243.3,296.6 251.3,296.6" fill="#009E73"/>
+<polygon points="293.7,295.2 289.7,302.7 297.7,302.7" fill="#009E73"/>
+<polygon points="359.1,303.2 355.1,310.7 363.1,310.7" fill="#009E73"/>
+<polygon points="405.6,304.9 401.6,312.4 409.6,312.4" fill="#009E73"/>
+<polygon points="441.6,306.5 437.6,314.0 445.6,314.0" fill="#009E73"/>
+<polygon points="490.0,307.7 486.0,315.2 494.0,315.2" fill="#009E73"/>
+<line x1="504" y1="94.0" x2="530" y2="94.0" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3"/>
+<polygon points="517.0,89.5 513.0,97.0 521.0,97.0" fill="#009E73"/>
+<text x="536.0" y="98.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">bmh</text>
+<path d="M70.0,46.0 L135.4,115.5 L181.9,138.7 L247.3,157.2 L293.7,165.1 L359.1,172.4 L405.6,175.7 L441.6,177.7 L490.0,179.7" fill="none" stroke="#999999" stroke-width="2.2" stroke-dasharray="3 3"/>
+<line x1="504" y1="114.0" x2="530" y2="114.0" stroke="#999999" stroke-width="2.2" stroke-dasharray="3 3"/>
+<text x="536.0" y="118.0" font-size="11" text-anchor="start" fill="#24292f" font-weight="normal">naive 이론 σ/(σ-1)</text></svg>
